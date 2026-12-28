@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strings"
+	//"strings"
 )
 
 func main() {
@@ -29,15 +29,22 @@ func main() {
 	}
 	defer file.Close()
 
-	pipe := '|'
+	pipe := "|"
 	numofpipes := 0
+	numoflines := 0
 
 	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		if strings.ContainsRune(scanner.Text(), pipe) {
-			numofpipes += 1
-		}
-	}
 
-	fmt.Println("Pipe found.")
+	for scanner.Scan() {
+		line := scanner.Text()
+		numoflines += 1
+		for i := 0; i < len(line); i++ {
+			if string(line[i]) == pipe {
+				numofpipes += 1
+			}
+		}
+		fmt.Println("number of lines: ", numoflines)
+		fmt.Println("number of pipes: ", numofpipes)
+		numofpipes = 0
+	}
 }
